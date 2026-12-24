@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #0b0d10;
+    color: #f8fafc;
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-carbon-950 text-slate-100 antialiased overflow-x-hidden;
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0d10;
+}
+::-webkit-scrollbar-thumb {
+  background: #27303f;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #384457;
+}
+
+/* Sporty card helper */
+@layer components {
+  .sport-card {
+    @apply bg-carbon-850 border border-carbon-600/80 rounded-2xl;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-strava hover:bg-strava-hover active:scale-[0.98] text-white font-semibold transition-all min-h-[46px] px-4;
+  }
+  .btn-garmin {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-garmin hover:bg-garmin-hover active:scale-[0.98] text-white font-semibold transition-all min-h-[46px] px-4;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 text-slate-100 font-medium transition-all min-h-[44px] px-4 active:scale-[0.98];
+  }
+  .field-input {
+    @apply w-full rounded-xl bg-carbon-900 border border-carbon-600 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-strava focus:ring-1 focus:ring-strava min-h-[44px];
+  }
+}
+
+/* Leaflet dark theme overrides */
+.leaflet-container {
+  background: #0b0d10 !important;
+  font-family: var(--font-inter), system-ui, sans-serif !important;
+}
+.leaflet-control-zoom a {
+  background-color: #14181f !important;
+  color: #f8fafc !important;
+  border-color: #27303f !important;
+}
+.leaflet-control-zoom a:hover {
+  background-color: #222a36 !important;
+}
+.leaflet-control-attribution {
+  background: rgba(11, 13, 16, 0.78) !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a {
+  color: #38bdf8 !important;
+}
+
+/* Safe area bottom padding for notched mobile devices */
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+}
+
+/* Range slider styling */
+input[type='range'].sport-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: #222a36;
+  outline: none;
+}
+input[type='range'].sport-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fc4c02;
+  border: 2px solid #fff;
+  cursor: pointer;
+}
+input[type='range'].sport-slider.mtb::-webkit-slider-thumb {
+  background: #007cc3;
+}
