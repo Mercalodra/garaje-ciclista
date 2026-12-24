@@ -171,7 +171,15 @@ export function StravaGpxHub() {
                 Sincronización Automática con Strava
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-xl">
-                La arquitectura OAuth2 ya está lista en tu app (`/api/strava/auth` y `/callback`). Vincula tu Client ID y Client Secret para jalar actividades automáticamente.
+                La arquitectura OAuth2 ya está lista en tu app (
+                <code className="px-1.5 py-0.5 rounded bg-carbon-800 text-slate-200 font-mono text-[11px]">
+                  /api/strava/auth
+                </code>{' '}
+                y{' '}
+                <code className="px-1.5 py-0.5 rounded bg-carbon-800 text-slate-200 font-mono text-[11px]">
+                  /callback
+                </code>
+                ). Vincula tu Client ID y Client Secret para jalar actividades automáticamente.
               </p>
             </div>
           </div>

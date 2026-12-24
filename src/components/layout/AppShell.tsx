@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   Activity,
   Bike,
@@ -32,6 +32,10 @@ const NAV_ITEMS: NavItem[] = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { state, activeTab, setActiveTab, toast } = useGarage();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [activeTab]);
 
   const criticalCount = state.bikes.reduce(
     (acc, bike) =>

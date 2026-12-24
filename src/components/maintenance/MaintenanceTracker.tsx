@@ -293,14 +293,14 @@ export function MaintenanceTracker() {
                       setServiceModal({ bikeId: activeBike.id, comp });
                       setServiceNote('');
                     }}
-                    className={`flex-1 inline-flex items-center justify-center gap-2 rounded-xl font-bold text-sm min-h-[46px] px-3 transition active:scale-[0.98] ${
+                    className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl font-bold text-xs sm:text-sm leading-tight min-h-[46px] px-3 transition active:scale-[0.98] ${
                       status === 'critical'
                         ? 'bg-red-500 hover:bg-red-400 text-white'
                         : 'bg-carbon-800 hover:bg-emerald-600 border border-carbon-600 hover:border-emerald-500 text-slate-100 hover:text-white'
                     }`}
                   >
-                    <RotateCcw className="w-4 h-4" />
-                    Registrar mantenimiento hecho
+                    <RotateCcw className="w-4 h-4 shrink-0" />
+                    <span className="truncate">Mantenimiento hecho</span>
                   </button>
                   <button
                     type="button"

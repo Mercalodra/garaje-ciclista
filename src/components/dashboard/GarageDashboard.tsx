@@ -433,7 +433,7 @@ export function GarageDashboard() {
           <div className="h-60 w-full">
             {mounted ? (
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={recentChartData} barGap={4}>
+                <BarChart data={recentChartData} barGap={4} margin={{ top: 12, right: 8, left: 4, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#222A36" vertical={false} />
                   <XAxis
                     dataKey="name"
@@ -448,7 +448,7 @@ export function GarageDashboard() {
                     tickLine={false}
                     axisLine={false}
                     unit=" km"
-                    width={52}
+                    width={62}
                   />
                   <Tooltip
                     cursor={{ fill: 'rgba(255,255,255,0.04)' }}

@@ -22,11 +22,15 @@ export default function GpxMap({ points, bikeType }: GpxMapProps) {
       scrollWheelZoom: true,
     }).setView([4.68, -74.03], 12);
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      subdomains: 'abcd',
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
       maxZoom: 19,
     }).addTo(map);
+
+    const tilePane = map.getPane('tilePane');
+    if (tilePane) {
+      tilePane.classList.add('dark-osm-tiles');
+    }
 
     layerGroupRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
@@ -81,13 +85,29 @@ export default function GpxMap({ points, bikeType }: GpxMapProps) {
       iconAnchor: [8, 8],
     });
 
-    L.marker(latLngs[0], { icon: startIcon })
-      .bindPopup('<strong>Salida</strong>')
-      .addTo(group);
+    const startPoint = L.latLng(latLngs[0]);
+    const endPoint = L.latLng(latLngs[latLngs.length - 1]);
+    const isLoop = startPoint.distanceTo(endPoint) < 60;
 
-    L.marker(latLngs[latLngs.length - 1], { icon: endIcon })
-      .bindPopup('<strong>Llegada</strong>')
-      .addTo(group);
+    if (isLoop) {
+      const loopIcon = L.divIcon({
+        className: 'custom-loop-icon',
+        html: `<div style="width:20px;height:20px;border-radius:9999px;background:${color};border:4px solid #22C55E;box-shadow:0 0 0 3px rgba(11,13,16,0.85);"></div>`,
+        iconSize: [20, 20],
+        iconAnchor: [10, 10],
+      });
+      L.marker(latLngs[0], { icon: loopIcon })
+        .bindPopup('<strong>Salida / Llegada</strong>')
+        .addTo(group);
+    } else {
+      L.marker(latLngs[0], { icon: startIcon })
+        .bindPopup('<strong>Salida</strong>')
+        .addTo(group);
+
+      L.marker(latLngs[latLngs.length - 1], { icon: endIcon })
+        .bindPopup('<strong>Llegada</strong>')
+        .addTo(group);
+    }
 
     map.fitBounds(polyline.getBounds(), { padding: [28, 28] });
     window.setTimeout(() => map.invalidateSize(), 150);

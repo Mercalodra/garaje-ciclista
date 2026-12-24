@@ -71,6 +71,9 @@
 .leaflet-control-attribution a {
   color: #38bdf8 !important;
 }
+.leaflet-tile-pane.dark-osm-tiles {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(88%) saturate(75%);
+}
 
 /* Safe area bottom padding for notched mobile devices */
 .pb-safe {
