@@ -200,7 +200,7 @@ export function MaintenanceTracker() {
 
       {/* Components Grid or History List */}
       {!showHistory ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {activeBike.components.map((comp) => {
             const pct = getWearPercentage(comp);
             const status = getWearStatus(comp);
@@ -286,14 +286,14 @@ export function MaintenanceTracker() {
                 </div>
 
                 {/* Actions */}
-                <div className="flex items-center gap-2 pt-1">
+                <div className="flex items-center gap-2 pt-1 min-w-0">
                   <button
                     type="button"
                     onClick={() => {
                       setServiceModal({ bikeId: activeBike.id, comp });
                       setServiceNote('');
                     }}
-                    className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl font-bold text-xs sm:text-sm leading-tight min-h-[46px] px-3 transition active:scale-[0.98] ${
+                    className={`flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 rounded-xl font-bold text-xs sm:text-sm leading-tight min-h-[46px] px-3 transition active:scale-[0.98] ${
                       status === 'critical'
                         ? 'bg-red-500 hover:bg-red-400 text-white'
                         : 'bg-carbon-800 hover:bg-emerald-600 border border-carbon-600 hover:border-emerald-500 text-slate-100 hover:text-white'
@@ -309,7 +309,7 @@ export function MaintenanceTracker() {
                       setNewLimit(String(comp.maxWear));
                       setNewCurrent(String(comp.currentWear));
                     }}
-                    className="p-3 rounded-xl bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 text-slate-300 hover:text-white min-h-[46px]"
+                    className="shrink-0 p-3 rounded-xl bg-carbon-800 hover:bg-carbon-700 border border-carbon-600 text-slate-300 hover:text-white min-h-[46px]"
                     title="Ajustar límite"
                     aria-label="Ajustar límite"
                   >
@@ -318,7 +318,7 @@ export function MaintenanceTracker() {
                   <button
                     type="button"
                     onClick={() => deleteComponent(activeBike.id, comp.id)}
-                    className="p-3 rounded-xl bg-carbon-800 hover:bg-red-950 border border-carbon-600 hover:border-red-500/50 text-slate-400 hover:text-red-400 min-h-[46px]"
+                    className="shrink-0 p-3 rounded-xl bg-carbon-800 hover:bg-red-950 border border-carbon-600 hover:border-red-500/50 text-slate-400 hover:text-red-400 min-h-[46px]"
                     title="Eliminar componente"
                     aria-label="Eliminar componente"
                   >
